@@ -10,4 +10,4 @@ jobs:
       - name: package app
         uses: VatsalJagani/splunk-app-action@v7
         with:
-          app_dir: "my_app"
+          app_dir: "test-app"
