@@ -1,3 +1,0 @@
-[]
-access = read : [ * ], write : [ sc_admin ]
-export = system
