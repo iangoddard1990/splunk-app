@@ -21,6 +21,8 @@ jobs:
         with:
           app_dir: "test-app"
           to_make_permission_changes: false
+          splunkbase_username: ${{ secrets.SPLUNKBASE_USERNAME }}
+          splunkbase_password: ${{ secrets.SPLUNKBASE_PASSWORD }}
 
       - name: Display build information
         if: always()
