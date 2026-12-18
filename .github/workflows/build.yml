@@ -10,7 +10,7 @@ jobs:
       - name: package app
         uses: VatsalJagani/splunk-app-action@v7
         with:
-          # app_dir: "test-app"
+          app_dir: "test-app"
           python_requirements_file: "lib/requirements.txt"  # Path relative to app_dir
           splunkbase_username: ${{ secrets.SPLUNKBASE_USERNAME }}
           splunkbase_password: ${{ secrets.SPLUNKBASE_PASSWORD }}
