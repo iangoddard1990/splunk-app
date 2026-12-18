@@ -7,6 +7,15 @@ jobs:
     steps:
       - name: checkout repo
         uses: actions/checkout@v4
+
+      - name: Fix Splunk app permissions
+        run: |
+          find test-app -type d -exec chmod 755 {} +
+          find test-app -type f -exec chmod 644 {} +
+
+      - name: Inspect file permissions
+        run: |
+          find test-app -type f -perm /111 -ls
       - name: package app
         uses: VatsalJagani/splunk-app-action@v6
         with:
