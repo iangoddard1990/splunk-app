@@ -1,11 +1,14 @@
+```yaml
 name: package-splunk-app
+
 on: push
+
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: checkout repo
+      - name: Checkout repo
         uses: actions/checkout@v4
 
       - name: Fix Splunk app permissions
@@ -13,13 +16,26 @@ jobs:
           find test-app -type d -exec chmod 755 {} +
           find test-app -type f -exec chmod 644 {} +
 
-      - name: Inspect file permissions
-        run: |
-          find test-app -type f -perm /111 -ls
-      - name: package app
-        uses: VatsalJagani/splunk-app-action@v6
+      - name: Package app
+        id: package
+        uses: VatsalJagani/splunk-app-action@v7
         with:
           app_dir: "test-app"
-          python_requirements_file: "lib/requirements.txt"  # Path relative to app_dir
-          splunkbase_username: ${{ secrets.SPLUNKBASE_USERNAME }}
-          splunkbase_password: ${{ secrets.SPLUNKBASE_PASSWORD }}
+          to_make_permission_changes: false
+
+      - name: Display build information
+        if: always()
+        run: |
+          echo "Artifact: ${{ steps.package.outputs.artifact_name }}"
+          echo "Build path: ${{ steps.package.outputs.build_path }}"
+          echo "AppInspect: ${{ steps.package.outputs.app_inspect_status }}"
+          echo "CloudInspect: ${{ steps.package.outputs.cloud_inspect_status }}"
+
+      - name: Upload Splunk app
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: splunk-app
+          path: "*.tgz"
+          if-no-files-found: error
+```
